@@ -1,6 +1,6 @@
 #!/bin/zsh
 
 function fzf-history {
-	BUFFER=$(history -n -r 1 | fzf --no-sort +m --query "$LBUFFER" -e)
+	BUFFER=$(history -n -r 1 | sk --no-sort --query "$LBUFFER" -e | sed $'s/\\\\n/\\\n/g')
 	CURSOR=$#BUFFER
 }
